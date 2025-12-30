@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Lengkap Phishing - Mervion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #3498db;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7eb 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+        
+        .date-info {
+            background-color: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+        
+        /* Navigation */
+        .nav-container {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            padding: 15px;
+            margin: -30px auto 40px;
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+        }
+        
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .nav-link {
+            background: var(--light);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        /* Topic Sections */
+        .topic-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--secondary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .topic-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .section-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .section-content {
+            font-size: 1.1rem;
+            color: #444;
+        }
+        
+        .section-content p {
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        /* Lists */
+        .content-list {
+            margin: 25px 0;
+            padding-left: 20px;
+        }
+        
+        .content-list li {
+            margin-bottom: 15px;
+            padding-left: 10px;
+            position: relative;
+        }
+        
+        .content-list li::before {
+            content: "▸";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+        
+        /* Box Styles */
+        .info-box {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--info);
+        }
+        
+        .warning-box {
+            background-color: #fff3cd;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .danger-box {
+            background-color: #f8d7da;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .success-box {
+            background-color: #d4edda;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .box-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+        
+        .box-header i {
+            font-size: 1.5rem;
+        }
+        
+        /* Table */
+        .phishing-types {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .phishing-types th {
+            background-color: var(--primary);
+            color: white;
+            padding: 18px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .phishing-types td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .phishing-types tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .phishing-types tr:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .type-icon {
+            font-size: 1.3rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        /* Examples */
+        .example-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .example-item {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .example-item .bad {
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .example-item .good {
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        /* Mervion Opinion */
+        .mervion-opinion {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            padding: 35px;
+            margin: 40px 0;
+            border-left: 6px solid var(--info);
+            position: relative;
+        }
+        
+        .mervion-opinion::before {
+            content: "🤖 PENDAPAT MERVION";
+            position: absolute;
+            top: -12px;
+            left: 30px;
+            background-color: var(--info);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Quote */
+        .quote-box {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .quote-box::before {
+            content: "❝";
+            font-size: 5rem;
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            opacity: 0.3;
+        }
+        
+        .quote-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .quote-author {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        
+        .footer-message {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+        
+        .footer-note {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 30px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .topic-section {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+            }
+            
+            .example-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .quote-text {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Scroll Animation */
+        .topic-section, .quote-box, .mervion-opinion {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        
+        .topic-section.visible, .quote-box.visible, .mervion-opinion.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>EDUKASI LENGKAP TENTANG PHISHING</h1>
+                <p class="tagline">Panduan komprehensif untuk memahami, mencegah, dan melindungi diri dari serangan phishing di dunia digital</p>
+                <div class="date-info">
+                    <i class="fas fa-calendar-alt"></i> Dibuat pada 30 Desember 2025
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <div class="container">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="#apa-itu" class="nav-link"><i class="fas fa-question-circle"></i> Apa itu Phishing?</a>
+                <a href="#cara-mengatasi" class="nav-link"><i class="fas fa-tools"></i> Cara Mengatasi</a>
+                <a href="#pencegahan" class="nav-link"><i class="fas fa-shield-alt"></i> Pencegahan</a>
+                <a href="#contoh" class="nav-link"><i class="fas fa-link"></i> Contoh Phishing</a>
+                <a href="#akibat" class="nav-link"><i class="fas fa-exclamation-triangle"></i> Akibat Phishing</a>
+                <a href="#macam" class="nav-link"><i class="fas fa-layer-group"></i> Macam-macam Phishing</a>
+                <a href="#freefire" class="nav-link"><i class="fas fa-gamepad"></i> Phishing Free Fire</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            
+            <!-- Apa itu Phishing -->
+            <section id="apa-itu" class="topic-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h2 class="section-title">Apa Itu Link Phishing?</h2>
+                </div>
+                <div class="section-content">
+                    <p><span class="highlight">Phishing</span> adalah teknik penipuan digital yang dilakukan dengan cara mengelabui korban untuk memberikan informasi sensitif seperti nama pengguna, kata sandi, detail kartu kredit, atau data pribadi lainnya. Istilah "phishing" berasal dari kata "fishing" (memancing) karena pelaku seolah-olah "memancing" korban dengan umpan yang menarik.</p>
+                    
+                    <p>Serangan phishing biasanya dilakukan melalui komunikasi elektronik seperti email, pesan teks (SMS), pesan instan, atau media sosial yang menyamar sebagai entitas tepercaya. Pelaku membuat situs web atau portal login palsu yang terlihat sangat mirip dengan yang asli, sehingga korban tidak menyadari bahwa mereka sedang memberikan informasi kepada penipu.</p>
+                    
+                    <div class="info-box">
+                        <div class="box-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Karakteristik Utama Phishing</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Imitasi identitas</span> - Menyamar sebagai organisasi atau orang yang terpercaya</li>
+                            <li><span class="highlight">Penciptaan urgensi</span> - Membuat korban merasa harus segera bertindak</li>
+                            <li><span class="highlight">Penyediaan link palsu</span> - Mengarahkan ke situs web tiruan yang terlihat asli</li>
+                            <li><span class="highlight">Eksploitasi emosi</span> - Menggunakan rasa takut, keserakahan, atau rasa ingin membantu</li>
+                        </ul>
+                    </div>
+                    
+                    <p>Menurut laporan Verizon Data Breach Investigations Report 2023, phishing merupakan vektor serangan awal pada 36% dari semua pelanggaran data. Serangan ini terus berkembang dan menjadi semakin canggih seiring dengan kemajuan teknologi.</p>
+                </div>
+            </section>
+            
+            <!-- Cara Mengatasi Phishing -->
+            <section id="cara-mengatasi" class="topic-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h2 class="section-title">Cara Mengatasi Phishing</h2>
+                </div>
+                <div class="section-content">
+                    <p>Jika Anda menjadi korban atau menemukan upaya phishing, langkah-langkah berikut harus segera diambil:</p>
+                    
+                    <div class="warning-box">
+                        <div class="box-header">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>Langkah Darurat Jika Sudah Terkena Phishing</h3>
+                        </div>
+                        <ol class="content-list">
+                            <li><span class="highlight">Segera ubah kata sandi</span> - Jika Anda tidak sengaja memasukkan kata sandi di situs phishing, segera ubah kata sandi akun yang terkait</li>
+                            <li><span class="highlight">Hubungi institusi keuangan</span> - Jika informasi kartu kredit atau perbankan terpapar, segera hubungi bank untuk membekukan akun</li>
+                            <li><span class="highlight">Pantau aktivitas akun</span> - Periksa transaksi dan aktivitas mencurigakan pada akun yang mungkin terkena dampak</li>
+                            <li><span class="highlight">Laporkan ke pihak berwenang</span> - Laporkan insiden phishing kepada otoritas terkait seperti CERT (Computer Emergency Response Team)</li>
+                            <li><span class="highlight">Pasang perlindungan tambahan</span> - Aktifkan autentikasi dua faktor (2FA) pada semua akun penting</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="box-header">
+                            <i class="fas fa-user-shield"></i>
+                            <h3>Tindakan Perbaikan Jangka Panjang</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Edukasi berkelanjutan</span> - Teruslah belajar tentang teknik phishing terbaru</li>
+                            <li><span class="highlight">Audit keamanan berkala</span> - Periksa pengaturan privasi dan keamanan pada semua akun digital</li>
+                            <li><span class="highlight">Gunakan manajer kata sandi</span> - Manajer kata sandi dapat membantu membuat dan menyimpan kata sandi unik yang kuat</li>
+                            <li><span class="highlight">Backup data penting</span> - Simpan salinan data penting secara teratur untuk memulihkan jika terjadi serangan</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Pencegahan Phishing -->
+            <section id="pencegahan" class="topic-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2 class="section-title">Pencegahan Phishing</h2>
+                </div>
+                <div class="section-content">
+                    <p>Mencegah phishing jauh lebih efektif daripada mengatasinya. Berikut adalah strategi pencegahan komprehensif:</p>
+                    
+                    <div class="success-box">
+                        <div class="box-header">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Strategi Pencegahan Individu</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Verifikasi sumber</span> - Selalu periksa pengirim email, URL, dan detail kontak sebelum merespons</li>
+                            <li><span class="highlight">Jangan klik link sembarangan</span> - Arahkan kursor ke link untuk melihat URL sebenarnya sebelum mengklik</li>
+                            <li><span class="highlight">Gunakan bookmark</span> - Gunakan bookmark untuk situs penting (bank, e-commerce) daripada mencari melalui Google</li>
+                            <li><span class="highlight">Perbarui perangkat lunak</span> - Pastikan sistem operasi, browser, dan antivirus selalu diperbarui</li>
+                            <li><span class="highlight">Aktifkan filter phishing</span> - Aktifkan filter phishing dan malware di browser dan email client</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="box-header">
+                            <i class="fas fa-lock"></i>
+                            <h3>Praktik Keamanan Digital</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Autentikasi multi-faktor (MFA)</span> - Gunakan MFA untuk semua akun yang mendukungnya</li>
+                            <li><span class="highlight">Kata sandi unik</span> - Gunakan kata sandi yang berbeda untuk setiap akun penting</li>
+                            <li><span class="highlight">Enkripsi komunikasi</span> - Pastikan situs web menggunakan HTTPS (gembok di address bar)</li>
+                            <li><span class="highlight">Waspada terhadap permintaan data</span> - Organisasi resmi jarang meminta data sensitif melalui email</li>
+                            <li><span class="highlight">Pisahkan akun</span> - Gunakan email terpisah untuk akun penting dan untuk pendaftaran biasa</li>
+                        </ul>
+                    </div>
+                    
+                    <p>Menurut penelitian Kaspersky, 97% pengguna tidak dapat mengidentifikasi semua email phishing dengan benar. Edukasi berkelanjutan dan kewaspadaan adalah kunci utama pencegahan.</p>
+                </div>
+            </section>
+            
+            <!-- Contoh Link Phishing -->
+            <section id="contoh" class="topic-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h2 class="section-title">Contoh Link Phishing</h2>
+                </div>
+                <div class="section-content">
+                    <p>Berikut adalah contoh nyata link phishing yang sering ditemui. Perhatikan perbedaan halus yang membedakannya dari URL asli:</p>
+                    
+                    <div class="example-list">
+                        <div class="example-item">
+                            <h4>Facebook Phishing</h4>
+                            <p><span class="bad">URL Phishing:</span> https://facebok-login.com (huruf "o" dan "e" tertukar)</p>
+                            <p><span class="bad">URL Phishing:</span> https://facebook.verify-account.net (domain berbeda)</p>
+                            <p><span class="good">URL Asli:</span> https://facebook.com</p>
+                        </div>
+                        
+                        <div class="example-item">
+                            <h4>Bank Phishing</h4>
+                            <p><span class="bad">URL Phishing:</span> https://secure-bni-online.com (bukan domain resmi BNI)</p>
+                            <p><span class="bad">URL Phishing:</span> https://bni.verifikasi-akun.xyz (menggunakan domain .xyz)</p>
+                            <p><span class="good">URL Asli:</span> https://www.bni.co.id</p>
+                        </div>
+                        
+                        <div class="example-item">
+                            <h4>E-wallet Phishing</h4>
+                            <p><span class="bad">URL Phishing:</span> https://dana-indonesia.verifikasi.com (menggunakan subdomain)</p>
+                            <p><span class="bad">URL Phishing:</span> https://dana-id.claim-reward.net (janji hadiah palsu)</p>
+                            <p><span class="good">URL Asli:</span> https://www.dana.id</p>
+                        </div>
+                    </div>
+                    
+                    <div class="danger-box">
+                        <div class="box-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Ciri-ciri Link Phishing</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">URL mencurigakan</span> - Domain yang tidak dikenal atau mirip tapi tidak sama</li>
+                            <li><span class="highlight">Kesalahan ketik</span> - Kesalahan kecil dalam pengejaan nama merek (gooogle.com, facbook.com)</li>
+                            <li><span class="highlight">Subdomain panjang</span> - Penggunaan subdomain yang tidak biasa (facebook.secure-login.verify.com)</li>
+                            <li><span class="highlight">Penggantian karakter</span> - Penggunaan angka yang mirip huruf (g00gle.com, faceb00k.com)</li>
+                            <li><span class="highlight">HTTP bukan HTTPS</span> - Situs phishing sering menggunakan HTTP tanpa enkripsi</li>
+                            <li><span class="highlight">Permintaan data berlebihan</span> - Meminta informasi pribadi yang tidak perlu</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Akibat Phishing -->
+            <section id="akibat" class="topic-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 class="section-title">Sebab & Akibat Mengisi Data di Link Phishing</h2>
+                </div>
+                <div class="section-content">
+                    <p>Mengisi data pribadi di situs phishing dapat mengakibatkan konsekuensi yang serius dan berkepanjangan:</p>
+                    
+                    <div class="danger-box">
+                        <div class="box-header">
+                            <i class="fas fa-skull-crossbones"></i>
+                            <h3>Akibat Langsung</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Pencurian identitas</span> - Data pribadi Anda dapat digunakan untuk membuat identitas palsu</li>
+                            <li><span class="highlight">Kehilangan akses akun</span> - Akun media sosial, email, atau layanan digital dapat diretas</li>
+                            <li><span class="highlight">Kerugian finansial</span> - Dana di rekening bank atau e-wallet dapat dikuras habis</li>
+                            <li><span class="highlight">Penyalahgunaan kartu kredit</span> - Transaksi ilegal dapat dilakukan menggunakan data kartu kredit Anda</li>
+                            <li><span class="highlight">Pemerasan</span> - Informasi sensitif dapat digunakan untuk memeras korban</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <div class="box-header">
+                            <i class="fas fa-hourglass-half"></i>
+                            <h3>Akibat Jangka Panjang</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Kerusakan reputasi</span> - Akun yang diretas dapat digunakan untuk menipu teman atau kolega</li>
+                            <li><span class="highlight">Masalah kredit</span> - Pinjaman ilegal atas nama Anda dapat merusak sejarah kredit</li>
+                            <li><span class="highlight">Stress dan trauma psikologis</span> - Menjadi korban penipuan dapat menyebabkan kecemasan dan trauma</li>
+                            <li><span class="highlight">Waktu dan biaya pemulihan</span> - Memulihkan identitas dan akun yang diretas membutuhkan waktu dan biaya</li>
+                            <li><span class="highlight">Kehilangan data permanen</span> - Data pribadi atau pekerjaan yang disimpan di akun yang diretas dapat hilang selamanya</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <div class="box-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Statistik Korban Phishing</h3>
+                        </div>
+                        <p>Menurut FBI Internet Crime Report 2024:</p>
+                        <ul class="content-list">
+                            <li>Kerugian finansial akibat phishing mencapai $10.3 miliar secara global</li>
+                            <li>Phishing adalah kejahatan siber paling umum dengan 300,000+ laporan per tahun</li>
+                            <li>Rata-rata korban kehilangan $1,200 per insiden phishing</li>
+                            <li>74% organisasi di seluruh dunia mengalami serangan phishing yang berhasil</li>
+                            <li>Hanya 3% korban yang berhasil mendapatkan kembali semua dana yang dicuri</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Macam-macam Phishing -->
+            <section id="macam" class="topic-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h2 class="section-title">Macam-macam Phishing</h2>
+                </div>
+                <div class="section-content">
+                    <p>Phishing memiliki banyak varian dengan teknik dan target yang berbeda-beda:</p>
+                    
+                    <table class="phishing-types">
+                        <thead>
+                            <tr>
+                                <th width="30%">Jenis Phishing</th>
+                                <th width="40%">Karakteristik</th>
+                                <th width="30%">Target Umum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="fas fa-envelope type-icon"></i> Email Phishing</td>
+                                <td>Email massal yang menyamar sebagai organisasi tepercaya</td>
+                                <td>Pengguna umum, karyawan</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-bullseye type-icon"></i> Spear Phishing</td>
+                                <td>Target spesifik dengan penelitian mendalam tentang korban</td>
+                                <td>Individu tertentu, eksekutif</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-whale type-icon"></i> Whaling</td>
+                                <td>Target eksekutif tingkat tinggi untuk informasi sensitif</td>
+                                <td>CEO, CFO, direktur</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-sms type-icon"></i> Smishing (SMS Phishing)</td>
+                                <td>Phishing melalui pesan teks dengan link berbahaya</td>
+                                <td>Pengguna ponsel, pemegang akun bank</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-phone type-icon"></i> Vishing (Voice Phishing)</td>
+                                <td>Phishing melalui telepon dengan skrip yang dipersiapkan</td>
+                                <td>Nasabah bank, pelanggan layanan</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-clone type-icon"></i> Clone Phishing</td>
+                                <td>Menduplikasi email legitimate yang pernah dikirim sebelumnya</td>
+                                <td>Karyawan, pelanggan tetap</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-search type-icon"></i> Search Engine Phishing</td>
+                                <td>Membuat situs palsu yang muncul di hasil pencarian</td>
+                                <td>Pengguna search engine</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-water type-icon"></i> Watering Hole Attack</td>
+                                <td>Menginfeksi situs web yang sering dikunjungi target</td>
+                                <td>Kelompok tertentu, industri spesifik</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="info-box">
+                        <div class="box-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Trend Phishing Terkini</h3>
+                        </div>
+                        <p>Berdasarkan laporan APWG (Anti-Phishing Working Group) Q3 2025:</p>
+                        <ul class="content-list">
+                            <li><span class="highlight">Phishing SaaS (Software as a Service)</span> meningkat 45% - menargetkan akun cloud seperti Office 365, Google Workspace</li>
+                            <li><span class="highlight">Phishing berbasis AI</span> meningkat - menggunakan AI untuk membuat email yang lebih persuasif</li>
+                            <li><span class="highlight">Mobile phishing</span> meningkat 32% - mengeksploitasi layar kecil dan UX mobile</li>
+                            <li><span class="highlight">Phishing cryptocurrency</span> stabil tinggi - menargetkan pemegang wallet digital</li>
+                            <li><span class="highlight">Phishing media sosial</span> berkembang - menggunakan platform seperti LinkedIn, WhatsApp Business</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Mervion Opinion - Free Fire Phishing -->
+            <div class="mervion-opinion">
+                <div class="section-content">
+                    <h3>Pendapat Mervion tentang Phishing Unik: Free Fire Beta</h3>
+                    <p>Menurut analisis dan pengamatan Mervion, terdapat varian phishing unik yang menargetkan komunitas gamer, khususnya pemain Free Fire. Skema ini sangat canggih karena memanfaatkan antusiasme pemain terhadap konten eksklusif dan beta testing.</p>
+                    
+                    <p><span class="highlight">Sistem operasi phishing Free Fire beta:</span></p>
+                    <ol class="content-list">
+                        <li><span class="highlight">Distribusi APK tidak resmi</span> - Penipu menyebarkan link download APK Free Fire versi "beta" atau "mod" melalui media sosial, forum game, atau WhatsApp group</li>
+                        <li><span class="highlight">Pengumpulan data login</span> - Aplikasi palsu meminta email dan kata sandi akun Free Fire dengan dalih "verifikasi" atau "aktivasi fitur premium"</li>
+                        <li><span class="highlight">Penampungan data korban</span> - Data login yang terkumpul disimpan dalam database yang disebut "ladang" oleh pelaku</li>
+                        <li><span class="highlight">Perdagangan akun</span> - Akun yang berhasil diretas dijual dengan label "METOD FF" di pasar gelap digital, mengindikasikan akun tersebut didapat melalui metode phishing Free Fire</li>
+                        <li><span class="highlight">Eskalasi akses</span> - Dari satu akun game, pelaku dapat mencoba mengakses akun lain yang terkait (email, media sosial, bahkan akun pembayaran) jika korban menggunakan kata sandi yang sama</li>
+                    </ol>
+                    
+                    <div class="warning-box">
+                        <div class="box-header">
+                            <i class="fas fa-gamepad"></i>
+                            <h3>Bahaya Spesifik Phishing Game</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Item virtual berharga</span> - Akun game dengan skin dan item langka dapat dijual ratusan hingga jutaan rupiah</li>
+                            <li><span class="highlight">Data pembayaran</span> - Banyak akun game terhubung dengan metode pembayaran seperti kartu kredit atau e-wallet</li>
+                            <li><span class="highlight">Informasi pribadi</span> - Profil game sering berisi data pribadi seperti tanggal lahir, nama asli, atau bahkan foto</li>
+                            <li><span class="highlight">Rantai penipuan</span> - Akun yang diretas dapat digunakan untuk menipu teman dalam game (scam dalam game)</li>
+                        </ul>
+                    </div>
+                    
+                    <p><em>Ini masih merupakan opini dan analisis Mervion berdasarkan pengamatan pola serangan yang terjadi. Kembali lagi, kepercayaan masing-masing terhadap informasi di internet harus disertai dengan verifikasi dan kewaspadaan. Jangan pernah mengunduh aplikasi dari sumber tidak resmi, dan selalu aktifkan autentikasi dua faktor untuk akun game penting.</em></p>
+                </div>
+            </div>
+            
+            <!-- Quote Section -->
+            <div class="quote-box">
+                <p class="quote-text">"Keamanan digital bukanlah produk, melainkan proses yang membutuhkan kewaspadaan berkelanjutan"</p>
+                <p class="quote-author">- Prinsip Keamanan Siber</p>
+            </div>
+            
+            <!-- Additional Tips -->
+            <section class="topic-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="section-title">Tips Tambahan & Best Practices</h2>
+                </div>
+                <div class="section-content">
+                    <div class="info-box">
+                        <div class="box-header">
+                            <i class="fas fa-check-double"></i>
+                            <h3>Verifikasi Segala Sesuatu</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Periksa sertifikat SSL</span> - Klik ikon gembok di address bar untuk melihat detail sertifikat keamanan</li>
+                            <li><span class="highlight">Gunakan WHOIS lookup</span> - Cek informasi pendaftar domain mencurigakan</li>
+                            <li><span class="highlight">Verifikasi melalui saluran resmi</span> - Hubungi perusahaan langsung via telepon atau chat resmi jika ragu</li>
+                            <li><span class="highlight">Periksa alamat pengirim email</span> - Lihat alamat email lengkap, bukan hanya nama tampilan</li>
+                            <li><span class="highlight">Waspada terhadap tautan pendek</span> - Gunakan ekstensi browser untuk melihat URL asli sebelum diklik</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="success-box">
+                        <div class="box-header">
+                            <i class="fas fa-user-friends"></i>
+                            <h3>Edukasi Keluarga & Lingkungan</h3>
+                        </div>
+                        <ul class="content-list">
+                            <li><span class="highlight">Bagikan pengetahuan</span> - Ajari anggota keluarga, terutama anak-anak dan lansia, tentang bahaya phishing</li>
+                            <li><span class="highlight">Buat prosedur keluarga</span> - Tentukan protokol jika ada yang menerima pesan mencurigakan</li>
+                            <li><span class="highlight">Diskusikan kasus nyata</span> - Bicarakan berita tentang korban phishing untuk meningkatkan kewaspadaan</li>
+                            <li><span class="highlight">Gunakan pengaturan parental control</span> - Batasi akses ke konten berisiko untuk anak-anak</li>
+                            <li><span class="highlight">Laporkan bersama</span> - Ajari cara melaporkan konten phishing ke platform dan otoritas</li>
+                        </ul>
+                    </div>
+                    
+                    <p>Ingatlah bahwa <span class="highlight">"bijak dalam menggunakan sosial media"</span> bukan hanya slogan, tetapi kebutuhan dalam era digital. Setiap klik, share, dan interaksi online memiliki konsekuensi keamanan yang perlu dipertimbangkan.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <p class="footer-message">"KEAMANANMU BERASAL DARI KEWASPADAANMU"</p>
+                <p>Edukasi phishing ini dibuat untuk meningkatkan kesadaran keamanan digital masyarakat Indonesia. Selalu verifikasi informasi, hati-hati dengan link tidak dikenal, dan jaga data pribadi dengan baik.</p>
+                <p class="footer-note">Dokumen edukasi ini diperbarui terakhir pada 30 Desember 2025<br>Semua informasi berdasarkan penelitian dan laporan keamanan siber terkini</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
+                rect.bottom >= 0
+            );
+        }
+        
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.topic-section, .quote-box, .mervion-opinion');
+            
+            elements.forEach(el => {
+                if (isElementInViewport(el)) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Initialize
+        window.addEventListener('load', () => {
+            handleScrollAnimation();
+        });
+        
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+    </script>
+</body>
+</html>
